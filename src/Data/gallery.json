@@ -1,11 +1,5 @@
 [
   {
-    "id": 1,
-    "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769711835/WhatsApp_Image_2026-01-29_at_10.53.42_alwagy.jpg",
-    "title": "Operação Offshore",
-    "desc": "Equipe técnica atuando em operação offshore com procedimentos de segurança e controle operacional."
-  },
-  {
     "id": 2,
     "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769684296/Foto_9_gvof9p.jpg",
     "title": "Manutenção Industrial em Altura",
@@ -16,12 +10,6 @@
     "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769684303/Foto_24_or2iok.jpg",
     "title": "Inspeção Técnica de Estruturas",
     "desc": "Inspeção técnica visual em estrutura industrial para avaliação de integridade e conformidade."
-  },
-  {
-    "id": 4,
-    "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769819967/WhatsApp_Image_2026-01-30_at_21.20.55_dmgbgk.jpg",
-    "title": "Equipe Técnica em Operação",
-    "desc": "Equipe técnica especializada executando atividade industrial conforme procedimentos operacionais."
   },
   {
     "id": 5,
@@ -60,12 +48,6 @@
     "desc": "Reparo estrutural avançado realizado por profissionais certificados em manutenção industrial."
   },
   {
-    "id": 11,
-    "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769711834/WhatsApp_Image_2026-01-29_at_10.53.42_3_ckwubt.jpg",
-    "title": "Operação Técnica em Campo",
-    "desc": "Operação técnica em campo com planejamento, análise de risco e controle operacional."
-  },
-  {
     "id": 12,
     "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769684296/Foto_6_bce7rc.jpg",
     "title": "Procedimentos de Segurança HSE",
@@ -76,12 +58,6 @@
     "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769684300/Foto_19_bjbgam.jpg",
     "title": "Inspeção Visual Técnica",
     "desc": "Inspeção visual técnica para verificação de condições estruturais e operacionais."
-  },
-  {
-    "id": 14,
-    "url": "https://res.cloudinary.com/dx1rrsnob/image/upload/v1769711834/WhatsApp_Image_2026-01-29_at_10.53.42_2_rjj4n5.jpg",
-    "title": "Execução em Ambiente Offshore",
-    "desc": "Execução de atividade técnica em ambiente offshore seguindo padrões internacionais."
   },
   {
     "id": 15,

@@ -1,131 +1,109 @@
-import {
-  CircleCheck,
-  BadgeCheck,
-  UserCheck2,
-  HardHat,
-  Fan,
-} from "lucide-react";
+import { cld } from "../../lib/img";
+import { Check, Escudo } from "../Icones";
 
-const Seguranca = () => {
-  return (
-    <section className="bg-white py-24">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          <div className="md:w-1/2 w-full">
-            <span className="uppercase text-red-600 font-bold tracking-widest block">
-              Segurança em primeiro lugar
-            </span>
+const FOTO = (id) => `https://res.cloudinary.com/dx1rrsnob/image/upload/${id}`;
 
-            <h2 className="font-brand text-4xl md:text-5xl text-slate-900 mb-6 font-black">
-              Compromisso com o Zero Acidente
-            </h2>
-            <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-              No setor offshore e eólico, a segurança não é opcional. É a base
-              de tudo o que fazemos. Mantemos rigorosos padrões internacionais e
-              treinamentos contínuos para garantir que cada colaborador retorne
-              para casa com segurança todos os dias.
-            </p>
+const PRATICAS = [
+  "Análise preliminar de risco (APR) e JSA antes de cada operação",
+  "Auditorias semanais de campo",
+  "EPI e EPC certificados e inspecionados periodicamente",
+  "Todos os técnicos em altura com certificação IRATA",
+  "Seguro de responsabilidade civil para operações críticas",
+];
 
-            <ul className="space-y-4 mb-10 text-sm">
-              <li className="flex items-center gap-3 text-slate-700">
-                <CircleCheck size={20} className="text-white fill-green-500" />
-                Equipamentos de proteção (EPI/EPC) de última geração
-              </li>
-              <li className="flex items-center gap-3 text-slate-700">
-                <CircleCheck size={20} className="text-white fill-green-500" />
-                Auditorias semanais de campo e análise de risco (APR)
-              </li>
-              <li className="flex items-center gap-3 text-slate-700">
-                <CircleCheck size={20} className="text-white fill-green-500" />
-                Certificação IRATA para todos os técnicos em altura
-              </li>
-              <li className="flex items-center gap-3 text-slate-700">
-                <CircleCheck size={20} className="text-white fill-green-500" />
-                Seguro de responsabilidade civil para operações críticas
-              </li>
-            </ul>
+const CERTIFICACOES = [
+  { sigla: "IRATA", nome: "Acesso por cordas, níveis 1 a 3" },
+  { sigla: "GWO", nome: "Global Wind Organisation" },
+  { sigla: "HUET", nome: "Escape de aeronave submersa" },
+  { sigla: "CBSP", nome: "Segurança em plataforma" },
+];
 
-            <div className="grid grid-cols-2 gap-6">
-              <div className="flex gap-4 p-4 border border-slate-100 rounded-xl hover:shadow-md transition-shadow">
-                <div className="flex items-center justify-around w-full">
-                  <BadgeCheck size={25} className="fill-blue-900 text-white" />
+// Selo desenhado: anel com texto circular e a sigla no centro.
+const Selo = ({ sigla }) => (
+  <svg viewBox="0 0 120 120" className="h-24 w-24" aria-hidden="true">
+    <defs>
+      <path id={`arco-${sigla}`} d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" />
+    </defs>
+    <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".35" />
+    <circle cx="60" cy="60" r="36" fill="none" stroke="var(--color-epi)" strokeWidth="2" />
+    <text fontSize="9.5" fontWeight="600" letterSpacing="3.2" fill="currentColor" opacity=".7">
+      <textPath href={`#arco-${sigla}`}>EQUIPE CERTIFICADA · AXYRON GLOBAL ·</textPath>
+    </text>
+    <text
+      x="60"
+      y="64.5"
+      textAnchor="middle"
+      fontSize={sigla.length > 4 ? 15 : 17}
+      fontWeight="800"
+      fill="currentColor"
+      style={{ fontVariationSettings: '"wdth" 125' }}
+    >
+      {sigla}
+    </text>
+  </svg>
+);
 
-                  <div className="flex flex-col items-start justify-center">
-                    <span className="uppercase font-bold text-md">
-                      Iso 9001
-                    </span>
-                    <span className="text-xs text-slate-600">
-                      gestão de qualidade
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex gap-4 p-4 border border-slate-100 rounded-xl hover:shadow-md transition-shadow">
-                <div className="flex items-center justify-around w-full">
-                  <UserCheck2 size={25} className="text-blue-900" />
-
-                  <div className="flex flex-col items-start justify-center">
-                    <span className="font-bold text-md">
-                      IRATA internacional
-                    </span>
-                    <span className="text-xs text-slate-600">
-                      Acesso por cordas
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex gap-4 p-4 border border-slate-100 rounded-xl hover:shadow-md transition-shadow">
-                <div className="flex items-center justify-around w-full">
-                  <HardHat size={25} className="text-blue-900" />
-
-                  <div className="flex flex-col items-start justify-center">
-                    <span className="uppercase font-bold text-md">
-                      Iso 45001
-                    </span>
-                    <span className="text-xs">Segurança do trabalho</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex gap-4 p-4 border border-slate-100 rounded-xl hover:shadow-md transition-shadow">
-                <div className="flex items-center justify-around w-full">
-                  <Fan size={25} className="fill-blue-900 text-white" />
-
-                  <div className="flex flex-col items-start justify-center">
-                    <span className="uppercase font-bold text-md">
-                      GWO Standard
-                    </span>
-                    <span className="text-xs">Treinamento eólico</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="md:w-1/2 w-full">
-            <div className="container flex gap-2 items-center justify-center">
-              <img
-                src="https://res.cloudinary.com/dx1rrsnob/image/upload/v1769684295/Foto_3_poxgia.jpg"
-                alt="Serviço de Blade Repair na Suécia"
-                title="Suécia"
-                className="rounded-xl w-1/2 h-1/2 -translate-y-10 hover:-translate-y-15 transition-transform duration-500"
-                loading="lazy"
-              />
-              <img
-                src="https://res.cloudinary.com/dx1rrsnob/image/upload/v1769684295/Foto_5_p7wajd.jpg"
-                title="Grécia"
-                alt="Serviço de Blade repair na Grécia"
-                className="rounded-xl w-1/2 h-1/2 -translate-y-7 hover:-translate-y-15 transition-transform duration-500"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
+const Seguranca = () => (
+  <section id="seguranca" aria-labelledby="seg-titulo" className="relative overflow-hidden bg-aco py-24 text-fibra sm:py-32">
+    <div className="container-site grid gap-14 lg:grid-cols-12">
+      <div className="lg:col-span-6">
+        <Escudo size={40} className="text-epi" />
+        <h2 id="seg-titulo" className="titulo-lg mt-6">
+          Zero acidente com afastamento desde a fundação
+        </h2>
+        <p className="mt-6 max-w-[56ch] text-fibra/70">
+          Em parque eólico ou plataforma, segurança é a condição para o trabalho acontecer. Nenhuma
+          operação começa sem análise técnica, avaliação de riscos e escopo validado, e cada técnico
+          volta para casa no fim do dia.
+        </p>
+        <ul className="mt-10 space-y-4">
+          {PRATICAS.map((p) => (
+            <li key={p} className="flex gap-3.5">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-epi text-aco">
+                <Check size={15} strokeWidth={2.4} />
+              </span>
+              <span className="text-fibra/90">{p}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 border-l-2 border-epi pl-4 text-[0.95rem] text-fibra/60">
+          Processos de qualidade, meio ambiente e saúde e segurança alinhados às normas ISO 9001, ISO
+          14001 e ISO 45001.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <div className="lg:col-span-6">
+        <div className="grid grid-cols-2 gap-4">
+          <img
+            src={cld(FOTO("v1769684295/Foto_3_poxgia.jpg"), { w: 520, h: 700 })}
+            width="520"
+            height="700"
+            loading="lazy"
+            alt="Técnico com máscara de proteção durante blade repair na Suécia"
+            className="aspect-[52/70] w-full rounded-[22px] object-cover"
+          />
+          <img
+            src={cld(FOTO("v1769684305/Foto_32_xeu6zj.jpg"), { w: 520, h: 700 })}
+            width="520"
+            height="700"
+            loading="lazy"
+            alt="Técnico em acesso por cordas sobre pá eólica, visto de cima"
+            className="mt-12 aspect-[52/70] w-full rounded-[22px] object-cover"
+          />
+        </div>
+
+        <h3 className="titulo-md mt-14">Certificações da equipe</h3>
+        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8">
+          {CERTIFICACOES.map((c) => (
+            <li key={c.sigla} className="flex items-center gap-4">
+              <Selo sigla={c.sigla} />
+              <span className="text-[0.95rem] leading-snug text-fibra/75">{c.nome}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+);
 
 export default Seguranca;

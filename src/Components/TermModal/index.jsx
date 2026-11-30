@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { FaGithub } from "react-icons/fa6";
+import { SetaDiag } from "../Icones";
 
 const TermsModal = ({ isOpen, onClose }) => {
   useEffect(() => {
@@ -111,7 +111,7 @@ const TermsModal = ({ isOpen, onClose }) => {
           >
             Desenvolvimento e infraestrutura tecnológica: Bryan Maciel de
             Almeida – TI Axyron Global.
-            <FaGithub size={20} />
+            <SetaDiag size={16} />
           </a>
         </div>
       </div>

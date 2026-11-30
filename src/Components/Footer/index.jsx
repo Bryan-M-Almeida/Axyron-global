@@ -1,274 +1,134 @@
-import { FaInstagram, FaWhatsapp, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { lazy, Suspense, useState } from "react";
+import { empresa, linkWhats } from "../../Data/empresa";
+import { LINKS } from "../../Data/navegacao";
+import { Logo, WhatsApp, LinkedIn, Instagram, Facebook, YouTube } from "../Icones";
 
-import { useState } from "react";
+// Os textos legais só carregam quando alguém abre.
+const MODAIS = {
+  termos: lazy(() => import("../TermModal")),
+  privacidade: lazy(() => import("../PrivacyModal")),
+  hse: lazy(() => import("../HSEModal")),
+  certificacoes: lazy(() => import("../CertificationsModal")),
+  cookies: lazy(() => import("../CookiesPolicyModal")),
+};
 
-/* Modal */
-import TermsModal from "../TermModal";
-import PrivacyModal from "../PrivacyModal";
-import HSEModal from "../HSEModal";
-import CertificationsModal from "../CertificationsModal";
-import CookiesPolicyModal from "../CookiesPolicyModal";
+const REDES = [
+  ["linkedin", LinkedIn, "LinkedIn"],
+  ["instagram", Instagram, "Instagram"],
+  ["facebook", Facebook, "Facebook"],
+  ["youtube", YouTube, "YouTube"],
+];
 
 const Footer = () => {
-  /* Modal */
-  const [openTerms, setOpenTerms] = useState(false);
-  const [openPrivacy, setOpenPrivacy] = useState(false);
-  const [openHSE, setOpenHSE] = useState(false);
-  const [openCerts, setOpenCerts] = useState(false);
-  const [openCookies, setOpenCookies] = useState(false);
+  const [modal, setModal] = useState(null);
+  const Modal = modal ? MODAIS[modal] : null;
+  const botao = (id, texto) => (
+    <button type="button" onClick={() => setModal(id)} className="text-left text-fibra/70 hover:text-fibra">
+      {texto}
+    </button>
+  );
+  const redes = REDES.filter(([k]) => empresa.redes[k]);
 
   return (
-    <footer className="w-full bg-slate-950 text-white pt-10 pb-10">
-      <div className="flex flex-col items-center justify-center">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 mb:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            <div className="flex flex-col gap-2">
-              <div className="flex gap-2 items-center">
-                <div className="font-black text-md bg-blue-600 rounded-md px-2 py-1">
-                  A
-                </div>
-                <span className="font-brand font-black">Axyron Global</span>
-              </div>
-
-              <p className="text-sm text-slate-400 leading-relaxed mb-6">
-                Energizando o Futuro com Segurança e Excelência. Especialistas
-                em manutenção industrial e soluções de engenharia para o futuro
-                energético global.
-              </p>
-
-              <div className="flex gap-4 text-slate-400">
-                <a href="#">
-                  <FaInstagram size={20} />
-                </a>
-
-                <a href="#">
-                  <FaWhatsapp size={20} />
-                </a>
-
-                <a href="#">
-                  <FaLinkedin size={20} />
-                </a>
-
-                <a href="#">
-                  <FaYoutube size={20} />
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-6 text-sm text-blue-500 uppercase tracking-widest">
-                Links rápidos
-              </h4>
-
-              <ul className="space-y-4 text-slate-400 text-sm">
-                <li>
+    <footer className="relative bg-aco text-fibra">
+      <div className="container-site grid gap-12 pb-12 pt-20 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Logo claro />
+          <p className="mt-6 max-w-sm text-fibra/65">
+            Reparo de pás eólicas, acesso por cordas e manutenção industrial em altura, no Brasil e no
+            exterior.
+          </p>
+          <a
+            href={linkWhats("Olá, gostaria de solicitar um orçamento.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="botao-epi mt-8"
+          >
+            <WhatsApp size={20} />
+            Pedir orçamento
+          </a>
+          {redes.length > 0 && (
+            <div className="mt-8 flex gap-3">
+              {redes.map((rede) => {
+                const [k, Icone, nome] = rede;
+                return (
                   <a
-                    href="#about"
-                    className="hover:text-white transition-colors"
-                  >
-                    Sobre nós
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#services"
-                    className="hover:text-white transition-colors"
-                  >
-                    Nossos serviços
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#projects"
-                    className="hover:text-white transition-colors"
-                  >
-                    Portfólio de obras
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#team"
-                    className="hover:text-white transition-colors"
-                  >
-                    Equipe técnica
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#blog"
-                    className="hover:text-white transition-colors"
-                  >
-                    Blog e Notícias
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="flex flex-col items-start justify-start">
-              <h4 className="font-bold mb-6 uppercase tracking-widest text-sm text-blue-500">
-                Serviços
-              </h4>
-
-              <ul className="space-y-4 text-slate-400 text-sm">
-                <li>
-                  <a
-                    href="#services"
-                    className="hover:text-white transition-colors"
-                  >
-                    Eólica/Offshore
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#services"
-                    className="hover:text-white transition-colors"
-                  >
-                    Manutenção de pás
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#services"
-                    className="hover:text-white transition-colors"
-                  >
-                    Inspeções END Offshore
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#services"
-                    className="hover:text-white transition-colors"
-                  >
-                    Acesso por cordas IRATA
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#services"
-                    className="hover:text-white transition-colors"
-                  >
-                    Tratamento anticorrosivo
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="flex flex-col items-start justify-start">
-              <h4 className="font-bold mb-6 uppercase tracking-widest text-sm text-blue-500">
-                Suporte
-              </h4>
-
-              <ul className="space-y-4 text-slate-400 text-sm">
-                <li>
-                  <a href="#faq" className="hover:text-white transition-colors">
-                    FAQ
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpenPrivacy(true);
-                    }}
-                  >
-                    Política de Privacidade
-                  </a>
-                  <PrivacyModal
-                    isOpen={openPrivacy}
-                    onClose={() => setOpenPrivacy(false)}
-                  />
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpenCerts(true);
-                    }}
-                  >
-                    Certificações
-                  </a>
-                  <CertificationsModal
-                    isOpen={openCerts}
-                    onClose={() => setOpenCerts(false)}
-                  />
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpenHSE(true);
-                    }}
-                  >
-                    Relatório de HSE
-                  </a>
-                  <HSEModal
-                    isOpen={openHSE}
-                    onClose={() => setOpenHSE(false)}
-                  />
-                </li>
-                <li>
-                  <a
-                    href="https://wa.me/5521966476613"
+                    key={k}
+                    href={empresa.redes[k]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
+                    aria-label={nome}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-fibra/20 hover:border-fibra"
                   >
-                    Central de Atendimento
+                    <Icone size={20} />
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <nav aria-label="Rodapé" className="grid grid-cols-2 gap-8 sm:grid-cols-[1fr_1fr_1.35fr] lg:col-span-7">
+          <div>
+            <h2 className="rotulo text-fibra/45">Site</h2>
+            <ul className="mt-4 space-y-2.5">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-fibra/70 hover:text-fibra">
+                    {l.rotulo}
                   </a>
                 </li>
-              </ul>
-            </div>
+              ))}
+              <li>
+                <a href="#faq" className="text-fibra/70 hover:text-fibra">
+                  Perguntas frequentes
+                </a>
+              </li>
+            </ul>
           </div>
-        </div>
-
-        <div className="pt-10 px-5 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-5 text-slate-500 text-xs">
-          <a href="#" className="hover:text-white">
-            &copy; 2026 Axyron Global. Todos os direitos reservados.
-          </a>
-
-          <a
-            href="#"
-            className="hover:text-white"
-            onClick={(e) => {
-              e.preventDefault();
-              setOpenTerms(true);
-            }}
-          >
-            Termos de uso
-          </a>
-
-          <TermsModal isOpen={openTerms} onClose={() => setOpenTerms(false)} />
-
-          <a
-            href="#"
-            className="hover:text-white"
-            onClick={(e) => {
-              e.preventDefault();
-              setOpenCookies(true);
-            }}
-          >
-            Cookies
-          </a>
-          <CookiesPolicyModal
-            isOpen={openCookies}
-            onClose={() => setOpenCookies(false)}
-          />
-
-          <a href="#" className="hover:text-white">
-            Desenvolvido por <strong>Axyron Tech</strong>
-          </a>
-
-          <a href="#" className="hover:text-white">
-            CNPJ <strong>37.069.232/0001-06</strong>
-          </a>
-        </div>
+          <div>
+            <h2 className="rotulo text-fibra/45">Documentos</h2>
+            <ul className="mt-4 space-y-2.5">
+              <li>{botao("certificacoes", "Certificações")}</li>
+              <li>{botao("hse", "Compromisso de HSE")}</li>
+              <li>{botao("privacidade", "Política de privacidade")}</li>
+              <li>{botao("termos", "Termos de uso")}</li>
+              <li>{botao("cookies", "Política de cookies")}</li>
+            </ul>
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="rotulo text-fibra/45">Contato</h2>
+            <ul className="mt-4 space-y-2.5 text-fibra/70">
+              <li>
+                <a href={linkWhats()} target="_blank" rel="noopener noreferrer" className="hover:text-fibra">
+                  {empresa.whatsappTexto}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${empresa.email}`} className="hover:text-fibra">
+                  {empresa.email}
+                </a>
+              </li>
+              <li>
+                {empresa.sede}
+              </li>
+            </ul>
+          </div>
+        </nav>
       </div>
+
+      <div className="container-site flex flex-col gap-2 border-t border-fibra/10 pb-28 pt-6 lg:pb-6 text-[0.85rem] text-fibra/50 sm:flex-row sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {empresa.nome}. CNPJ {empresa.cnpj}.
+        </p>
+        <p>Desenvolvido por Axyron Tech</p>
+      </div>
+
+      {Modal && (
+        <Suspense fallback={null}>
+          <Modal isOpen onClose={() => setModal(null)} />
+        </Suspense>
+      )}
     </footer>
   );
 };

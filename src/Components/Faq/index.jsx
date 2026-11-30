@@ -1,70 +1,78 @@
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
-import faqs from "../../Data/faq.json";
+import { AnimatePresence, m as M } from "motion/react";
+import faq from "../../Data/faq.json";
+import { Mais } from "../Icones";
+import { linkWhats } from "../../Data/empresa";
+
 const Faq = () => {
-  const [faqAberta, setFaqAberta] = useState(null);
+  const [aberto, setAberto] = useState(faq[0].id);
 
   return (
-    <section id="faq" className="py-24 bg-slate-50">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row gap-16">
-          <div className="lg:w-1/3">
-            <span className="text-blue-600 font-bold uppercase tracking-widest text-sm mb-4 block">
-              Faq
-            </span>
-            <h2 className="text-4xl font-brand font-black text-slate-900 mb-6 leading-tight">
-              Dúvidas frequentes
+    <section id="faq" aria-labelledby="faq-titulo" className="bg-fibra py-24 sm:py-32">
+      <div className="container-site grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 id="faq-titulo" className="titulo-lg">
+              Perguntas frequentes
             </h2>
-            <p className="text-slate-600 mb-8">
-              Confira as perguntas mais comuns sobre nossas operações, segurança
-              e contratação.
+            <p className="texto mt-5">
+              Certificações, normas, segurança e como funciona o orçamento. Não achou a sua?
             </p>
-            <div className="p-6 bg-blue-600 rounded-2xl text-white">
-              <h4 className="font-bold mb-2">Não encontrou sua resposta?</h4>
-              <p className="text-sm text-blue-100 mb-4">
-                Nossa equipe comercial está pronta para tirar suas dúvidas em
-                tempo real.
-              </p>
-              <a
-                href="#contact"
-                className="font-bold text-white border-b border-white hover:opacity-80 transition-opacity"
-              >
-                Contate-nos agora
-              </a>
-            </div>
+            <a
+              href={linkWhats("Olá, tenho uma dúvida sobre os serviços da Axyron Global.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex font-semibold underline decoration-epi decoration-2 underline-offset-4"
+            >
+              Pergunte no WhatsApp
+            </a>
           </div>
+        </div>
 
-          <div className="lg:w-2/3 space-y-4">
-            {faqs.map((item) => {
-              const aberta = faqAberta === item.id;
-              return (
-                <div
-                  key={item.id}
-                  className="bg-white rounded-xl shadow-sm border-slate-100 overflow-hidden"
-                >
+        <div className="divide-y divide-linha border-y border-linha lg:col-span-8">
+          {faq.map((f) => {
+            const sel = aberto === f.id;
+            return (
+              <div key={f.id}>
+                <h3>
                   <button
-                    className="w-full p-6 text-left flex justify-between items-center hover:bg-slate-50 transition-colors cursor-pointer"
-                    onClick={() => setFaqAberta(aberta ? null : item.id)}
+                    type="button"
+                    id={`faq-q-${f.id}`}
+                    aria-expanded={sel}
+                    aria-controls={`faq-r-${f.id}`}
+                    onClick={() => setAberto(sel ? null : f.id)}
+                    className="flex w-full items-start justify-between gap-6 py-5 text-left text-[1.08rem] font-semibold leading-snug"
+                    style={{ fontVariationSettings: '"wdth" 106' }}
                   >
-                    <span className="font-bold text-slate-800 pr-8">
-                      {item.pergunta}
-                    </span>
-                    <ChevronDown
-                      size={24}
-                      className={`${aberta ? "rotate-180" : "rotate-0"} transition-transform duration-300`}
-                    />
-                  </button>
-                  {aberta && (
-                    <div
-                      className={`p-6 pt-0 text-slate-600 border-t border-slate-50 leading-relaxed`}
+                    {f.pergunta}
+                    <M.span
+                      animate={{ rotate: sel ? 45 : 0 }}
+                      transition={{ duration: 0.25 }}
+                      className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${sel ? "bg-epi" : "bg-nevoa"}`}
                     >
-                      {item.resposta}
-                    </div>
+                      <Mais size={17} />
+                    </M.span>
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {sel && (
+                    <M.div
+                      id={`faq-r-${f.id}`}
+                      role="region"
+                      aria-labelledby={`faq-q-${f.id}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-[64ch] pb-6 pr-12 text-concreto">{f.resposta}</p>
+                    </M.div>
                   )}
-                </div>
-              );
-            })}
-          </div>
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

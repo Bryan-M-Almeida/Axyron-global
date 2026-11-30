@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { FaGithub } from "react-icons/fa";
+import { SetaDiag } from "../Icones";
 const PrivacyModal = ({ isOpen, onClose }) => {
   useEffect(() => {
     if (!isOpen) return;
@@ -55,7 +55,7 @@ const PrivacyModal = ({ isOpen, onClose }) => {
           <p>
             Axyron Global é um grupo técnico-operacional em processo de
             formação, sediado no Brasil (Rio de Janeiro), atualmente operando
-            sob o CNPJ 47.242.176/0001-13, registrado em nome de Alan Cícero de
+            sob o CNPJ 37.069.232/0001-06, registrado em nome de Alan Cícero de
             Almeida (MEI).
           </p>
 
@@ -158,7 +158,7 @@ const PrivacyModal = ({ isOpen, onClose }) => {
           >
             Desenvolvimento e infraestrutura tecnológica: Bryan Maciel de
             Almeida – TI Axyron Global.
-            <FaGithub size={20} />
+            <SetaDiag size={16} />
           </a>
         </div>
       </div>
